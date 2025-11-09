@@ -1,0 +1,266 @@
+@page
+@model SafeVault.Pages.Admin.DashboardModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h1 class="display-4">
+                <i class="bi bi-shield-lock"></i> Admin Dashboard
+            </h1>
+            <p class="lead text-muted">
+                System overview and management
+            </p>
+        </div>
+    </div>
+
+    @* Statistics Cards *@
+    <div class="row mb-4">
+        <div class="col-md-6 mb-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-0">Total Users</h5>
+                            <h2 class="mt-2 mb-0">@Model.TotalUsers</h2>
+                        </div>
+                        <div class="fs-1">
+                            <i class="bi bi-people"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <h5 class="card-title mb-0">Total Secrets</h5>
+                            <h2 class="mt-2 mb-0">@Model.TotalSecrets</h2>
+                        </div>
+                        <div class="fs-1">
+                            <i class="bi bi-key"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Users Table *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-people"></i> Registered Users
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Users.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Username</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Secrets Count</th>
+                                        <th>Created At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var user in Model.Users)
+                                    {
+                                        <tr>
+                                            <td>@user.Id</td>
+                                            <td>
+                                                <strong>@user.Username</strong>
+                                            </td>
+                                            <td>@user.Email</td>
+                                            <td>
+                                                @if (user.Role == "Admin")
+                                                {
+                                                    <span class="badge bg-danger">@user.Role</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="badge bg-secondary">@user.Role</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-info">@(user.Secrets?.Count ?? 0)</span>
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">
+                                                    @user.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                                                </small>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info" role="alert">
+                            <i class="bi bi-info-circle"></i> No users found in the system.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Recent Secrets Table *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-key"></i> Recent Secrets (Latest 50)
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.Secrets.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Owner</th>
+                                        <th>Created At</th>
+                                        <th>Updated At</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var secret in Model.Secrets)
+                                    {
+                                        <tr>
+                                            <td>@secret.Id</td>
+                                            <td>
+                                                <strong>@secret.Title</strong>
+                                            </td>
+                                            <td>
+                                                @if (secret.User != null)
+                                                {
+                                                    <span class="badge bg-secondary">@secret.User.Username</span>
+                                                }
+                                                else
+                                                {
+                                                    <span class="text-muted">Unknown</span>
+                                                }
+                                            </td>
+                                            <td>
+                                                <small class="text-muted">
+                                                    @secret.CreatedAt.ToString("yyyy-MM-dd HH:mm")
+                                                </small>
+                                            </td>
+                                            <td>
+                                                @if (secret.UpdatedAt.HasValue)
+                                                {
+                                                    <small class="text-muted">
+                                                        @secret.UpdatedAt.Value.ToString("yyyy-MM-dd HH:mm")
+                                                    </small>
+                                                }
+                                                else
+                                                {
+                                                    <small class="text-muted">Never</small>
+                                                }
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info" role="alert">
+                            <i class="bi bi-info-circle"></i> No secrets found in the system.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Statistics Chart *@
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card shadow">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0">
+                        <i class="bi bi-bar-chart"></i> Secrets Per User
+                    </h5>
+                </div>
+                <div class="card-body">
+                    @if (Model.SecretsPerUser.Any())
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Username</th>
+                                        <th>Secrets Count</th>
+                                        <th>Visual</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model.SecretsPerUser.OrderByDescending(x => x.Value))
+                                    {
+                                        var percentage = Model.TotalSecrets > 0 
+                                            ? (item.Value * 100.0 / Model.TotalSecrets) 
+                                            : 0;
+                                        <tr>
+                                            <td><strong>@item.Key</strong></td>
+                                            <td><span class="badge bg-info">@item.Value</span></td>
+                                            <td>
+                                                <div class="progress" style="min-width: 200px;">
+                                                    <div class="progress-bar" 
+                                                         role="progressbar" 
+                                                         style="width: @percentage%" 
+                                                         aria-valuenow="@item.Value" 
+                                                         aria-valuemin="0" 
+                                                         aria-valuemax="@Model.TotalSecrets">
+                                                        @percentage.ToString("F1")%
+                                                    </div>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="alert alert-info" role="alert">
+                            <i class="bi bi-info-circle"></i> No statistics available.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Security Notice *@
+    <div class="row">
+        <div class="col-12">
+            <div class="alert alert-warning" role="alert">
+                <i class="bi bi-exclamation-triangle"></i>
+                <strong>Admin Access:</strong> This dashboard contains sensitive system information. 
+                All access is logged for security audit purposes.
+            </div>
+        </div>
+    </div>
+</div>

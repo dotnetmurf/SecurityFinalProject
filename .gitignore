@@ -1,0 +1,78 @@
+# .gitignore for SafeVault - ASP.NET Core Razor Pages with Identity
+
+## Build Results
+bin/
+obj/
+
+## User-Specific Files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## IDEs
+# Visual Studio Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+## ASP.NET Core
+# Scaffolding
+ScaffoldingReadMe.txt
+
+# User Secrets (local development only - NOT committed)
+# Note: User secrets are stored in user profile by default, not in project
+**/secrets.json
+
+## Database
+# SQLite databases (generated locally)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+## Logs
+*.log
+logs/
+
+## OS Generated Files
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+## Publishing
+publish/
+PublishProfiles/
+
+## Client-Side Libraries (managed by npm/LibMan)
+wwwroot/lib/
+node_modules/
+
+## Temporary Files
+*.swp
+*.bak
+*.tmp
+*.temp
+*~
+
+## Test Results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+## Documentation (Optional - uncomment to ignore student summaries)
+# phase1-summary.txt
+# phase2-summary.txt
+# phase3-summary.txt
+# git-history.txt

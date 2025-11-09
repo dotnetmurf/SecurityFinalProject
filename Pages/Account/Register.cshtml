@@ -1,0 +1,115 @@
+@page
+@model SafeVault.Pages.Account.RegisterModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow">
+            <div class="card-body p-5">
+                <h1 class="card-title text-center mb-4">@ViewData["Title"]</h1>
+                <h2 class="h5 text-center text-muted mb-4">Create a new account</h2>
+
+                @* Display validation summary for any errors *@
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+                @* Display error message if set *@
+                @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @Model.ErrorMessage
+                    </div>
+                }
+
+                <form id="registerForm" method="post">
+                    @* Hidden field for return URL *@
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    @* Username field with validation *@
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Username" 
+                               class="form-control" 
+                               autocomplete="username" 
+                               aria-required="true" 
+                               placeholder="Username" />
+                        <label asp-for="Input.Username">Username</label>
+                        <span asp-validation-for="Input.Username" class="text-danger small"></span>
+                    </div>
+
+                    @* Email field with validation *@
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Email" 
+                               class="form-control" 
+                               autocomplete="email" 
+                               aria-required="true" 
+                               placeholder="name@example.com" />
+                        <label asp-for="Input.Email">Email</label>
+                        <span asp-validation-for="Input.Email" class="text-danger small"></span>
+                    </div>
+
+                    @* Password field with validation *@
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.Password" 
+                               class="form-control" 
+                               autocomplete="new-password" 
+                               aria-required="true" 
+                               placeholder="Password" />
+                        <label asp-for="Input.Password">Password</label>
+                        <span asp-validation-for="Input.Password" class="text-danger small"></span>
+                    </div>
+
+                    @* Confirm password field with validation *@
+                    <div class="form-floating mb-3">
+                        <input asp-for="Input.ConfirmPassword" 
+                               class="form-control" 
+                               autocomplete="new-password" 
+                               aria-required="true" 
+                               placeholder="Confirm Password" />
+                        <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                        <span asp-validation-for="Input.ConfirmPassword" class="text-danger small"></span>
+                    </div>
+
+                    @* Password requirements help text *@
+                    <div class="alert alert-info mb-3" role="alert">
+                        <small>
+                            <strong>Password requirements:</strong>
+                            <ul class="mb-0 mt-1">
+                                <li>At least 8 characters long</li>
+                                <li>At least one uppercase letter (A-Z)</li>
+                                <li>At least one lowercase letter (a-z)</li>
+                                <li>At least one digit (0-9)</li>
+                                <li>At least one special character (@@$!%*?&)</li>
+                            </ul>
+                        </small>
+                    </div>
+
+                    @* Submit button *@
+                    <button id="registerSubmit" type="submit" class="w-100 btn btn-lg btn-primary mb-3">
+                        Register
+                    </button>
+
+                    @* Link to login page *@
+                    <div class="text-center">
+                        <p class="mb-0">
+                            Already have an account? 
+                            <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Log in</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        @* Additional help text *@
+        <div class="text-center mt-3">
+            <small class="text-muted">
+                By registering, you agree to our terms of service and privacy policy.
+            </small>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @* Include validation scripts for client-side validation *@
+    <partial name="_ValidationScriptsPartial" />
+}

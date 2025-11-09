@@ -1,0 +1,102 @@
+@page
+@model UserGuideModel
+@{
+    ViewData["Title"] = "User Guide";
+}
+
+<h1>SafeVault User Guide</h1>
+
+<p>Welcome to SafeVault! This guide will help you get started and use the main features of the SafeVault secure web application.</p>
+<hr />
+
+<h2>Table of Contents</h2>
+<ul>
+    <li><a href="#getting-started">Getting Started</a></li>
+    <li><a href="#registering-a-new-account">Registering a New Account</a></li>
+    <li><a href="#logging-in">Logging In</a></li>
+    <li><a href="#managing-secrets">Managing Secrets</a></li>
+    <li><a href="#account-management">Account Management</a></li>
+    <li><a href="#admin-dashboard">Admin Dashboard</a></li>
+    <li><a href="#security-features">Security Features</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<hr />
+
+<h2 id="getting-started">Getting Started</h2>
+<ul>
+    <li>Open SafeVault in your web browser.</li>
+    <li>Ensure you are using a secure (HTTPS) connection.</li>
+</ul>
+
+<h2 id="registering-a-new-account">Registering a New Account</h2>
+<ol>
+    <li>Click <strong>Register</strong> on the login page.</li>
+    <li>Fill in your username, email, and password.<br />
+        <em>Password must be at least 12 characters, with uppercase, lowercase, digit, and special character.</em>
+    </li>
+    <li>Submit the form. If successful, you will be redirected to the login page.</li>
+</ol>
+
+<h2 id="logging-in">Logging In</h2>
+<ol>
+    <li>Enter your username and password on the login page.</li>
+    <li>Click <strong>Login</strong>.</li>
+    <li>On success, you will be taken to your Secrets dashboard.<br />
+        <ul>
+            <li>If login fails, check your credentials and try again.</li>
+            <li>After 5 failed attempts, your account will be temporarily locked.</li>
+        </ul>
+    </li>
+</ol>
+
+<h2 id="managing-secrets">Managing Secrets</h2>
+<ul>
+    <li>After logging in, go to the <strong>Secrets</strong> page.</li>
+    <li>You can:
+        <ul>
+            <li>View your saved secrets in a secure list.</li>
+            <li>Add a new secret by entering a title and content, then clicking <strong>Add Secret</strong>.</li>
+            <li>All secrets are encrypted and only visible to you.</li>
+        </ul>
+    </li>
+    <li>Secrets cannot be accessed by other users.</li>
+</ul>
+
+<h2 id="account-management">Account Management</h2>
+<ul>
+    <li>You can log out at any time using the <strong>Logout</strong> button.</li>
+    <li>Password changes and account updates are managed via the Account section (if enabled).</li>
+</ul>
+
+<h2 id="admin-dashboard">Admin Dashboard</h2>
+<ul>
+    <li>If you have an Admin role, you can access the <strong>Admin Dashboard</strong> from the navigation menu.</li>
+    <li>The dashboard displays:
+        <ul>
+            <li>User statistics</li>
+            <li>Total secrets count</li>
+            <li>Security event logs</li>
+        </ul>
+    </li>
+    <li>Only Admins can view and manage all user accounts.</li>
+</ul>
+
+<h2 id="security-features">Security Features</h2>
+<ul>
+    <li>All data is validated and protected against SQL injection and XSS attacks.</li>
+    <li>Passwords are securely hashed using PBKDF2.</li>
+    <li>JWT tokens are used for authentication and session management.</li>
+    <li>Rate limiting protects against brute force attacks.</li>
+    <li>Security headers and HTTPS are enforced.</li>
+</ul>
+
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+    <li>If you cannot log in, ensure your credentials are correct and your account is not locked.</li>
+    <li>For password resets, contact your administrator (if enabled).</li>
+    <li>If you encounter errors, refresh the page or try again later.</li>
+    <li>For further help, refer to the documentation or contact support.</li>
+</ul>
+<hr />
+
+<p><strong>SafeVault</strong> is designed for secure management of sensitive information. For more details, see the full documentation or contact your system administrator.</p>
